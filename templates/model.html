@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Model Performance | Telecom Churn{% endblock %}
+{% block heading %}Model Performance{% endblock %}
+{% block content %}
+<div class="metrics-grid">
+  {% set items=[("Accuracy","accuracy"),("Precision","precision"),("Recall","recall"),("F1-score","f1"),("ROC-AUC","roc_auc"),("PR-AUC","pr_auc")] %}
+  {% for label,key in items %}<article class="metric-card"><span>{{ label }}</span><strong>{{ "%.2f"|format(metrics[key] * 100) }}%</strong></article>{% endfor %}
+</div>
+<div class="metrics-grid mt-20">
+  <article class="metric-card"><span>Brier score</span><strong>{{ "%.4f"|format(metrics.brier_score) }}</strong></article>
+  <article class="metric-card"><span>Log loss</span><strong>{{ "%.4f"|format(metrics.log_loss) }}</strong></article>
+  <article class="metric-card"><span>Calibration</span><strong>{{ metrics.calibration|title }}</strong></article>
+  <article class="metric-card"><span>Cross-validation</span><strong>{{ metrics.cross_validation_folds }} folds</strong></article>
+</div>
+<section class="panel mt-20">
+  <div class="panel-head"><div><p>Leakage-aware evaluation</p><h2>Data and Evaluation Controls</h2></div></div>
+  <p class="evaluation-note">{{ metrics.unique_records }} unique records were used; {{ metrics.duplicates_removed }} duplicates were removed. The held-out test set contains {{ metrics.test_records }} records and was not used for model fitting or calibration.</p>
+</section>
+<section class="panel mt-20"><div class="panel-head"><div><p>20% held-out test set</p><h2>Confusion Matrix</h2></div><div class="test-size">{{ metrics.test_records }} test records</div></div><div id="confusion-chart" class="chart wide"></div></section>
+<script>Plotly.newPlot("confusion-chart", {{ confusion_chart|tojson }}, {responsive:true, displayModeBar:false});</script>
+{% endblock %}

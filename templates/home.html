@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Telecom Churn{% endblock %}
+{% block heading %}Overview Dashboard{% endblock %}
+{% block content %}
+<div class="stats-grid">
+  <article class="stat-card"><span>Total customers</span><strong>{{ "{:,}".format(stats.total) }}</strong><small>Original UCI records</small></article>
+  <article class="stat-card"><span>Churned</span><strong>{{ "{:,}".format(stats.churned) }}</strong><small>{{ stats.churn_rate }}% of dataset</small></article>
+  <article class="stat-card"><span>Retained</span><strong>{{ "{:,}".format(stats.retained) }}</strong><small>Observed customers</small></article>
+  <article class="stat-card"><span>Average age</span><strong>{{ stats.avg_age }}</strong><small>Dataset average</small></article>
+</div>
+<section class="grid-2">
+  <article class="panel"><div class="panel-head"><div><p>Customer outcomes</p><h2>Churn Distribution</h2></div></div><div id="churn-chart" class="chart"></div></article>
+  <article class="panel"><div class="panel-head"><div><p>Dataset insight</p><h2>Key Statistics</h2></div></div>
+    <div class="insight-list">
+      <div><span>Average customer value</span><strong>{{ "{:,.2f}".format(stats.avg_value) }}</strong></div>
+      <div><span>Churn rate</span><strong>{{ stats.churn_rate }}%</strong></div>
+      <div><span>Most common outcome</span><strong>{{ "Retained" if stats.retained >= stats.churned else "Churned" }}</strong></div>
+    </div>
+  </article>
+</section>
+<script>Plotly.newPlot("churn-chart", {{ churn_chart|tojson }}, {responsive:true, displayModeBar:false});</script>
+{% endblock %}

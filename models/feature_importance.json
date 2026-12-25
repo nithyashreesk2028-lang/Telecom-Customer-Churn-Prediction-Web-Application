@@ -1,0 +1,54 @@
+[
+  {
+    "feature": "Status",
+    "importance": 0.184938
+  },
+  {
+    "feature": "Customer Value",
+    "importance": 0.11939
+  },
+  {
+    "feature": "Seconds of Use",
+    "importance": 0.118139
+  },
+  {
+    "feature": "Frequency of use",
+    "importance": 0.118115
+  },
+  {
+    "feature": "Complains",
+    "importance": 0.109293
+  },
+  {
+    "feature": "Subscription  Length",
+    "importance": 0.094116
+  },
+  {
+    "feature": "Frequency of SMS",
+    "importance": 0.079019
+  },
+  {
+    "feature": "Distinct Called Numbers",
+    "importance": 0.061834
+  },
+  {
+    "feature": "Call  Failure",
+    "importance": 0.033844
+  },
+  {
+    "feature": "Age",
+    "importance": 0.027534
+  },
+  {
+    "feature": "Age Group",
+    "importance": 0.026259
+  },
+  {
+    "feature": "Charge  Amount",
+    "importance": 0.025723
+  },
+  {
+    "feature": "Tariff Plan",
+    "importance": 0.001797
+  }
+]

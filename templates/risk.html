@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Risk Analysis | Telecom Churn{% endblock %}
+{% block heading %}Customer Risk Analysis{% endblock %}
+{% block content %}
+<section class="grid-3">
+  {% for factor in top_factors %}
+  <article class="factor-card"><span>{{ loop.index }}</span><div><p>{{ factor.feature }}</p><strong>{{ "%.2f"|format(factor.importance * 100) }}% importance</strong></div></article>
+  {% endfor %}
+</section>
+<section class="panel mt-20">
+  <div class="panel-head"><div><p>Top model scores</p><h2>High-Risk Customers</h2></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Age</th><th>Subscription length</th><th>Complains</th><th>Usage</th><th>Customer value</th><th>Risk</th><th>Priority</th><th>Churn probability</th></tr></thead><tbody>
+  {% for row in risk_rows %}<tr><td>{{ row.Age }}</td><td>{{ row['Subscription  Length'] }}</td><td>{{ "Yes" if row.Complains == 1 else "No" }}</td><td>{{ "{:,.0f}".format(row['Seconds of Use']) }}</td><td>{{ "{:,.2f}".format(row['Customer Value']) }}</td><td><span class="risk-badge {{ row.Risk|lower }}">{{ row.Risk }}</span></td><td>{{ row.Priority }}</td><td><strong>{{ "%.2f"|format(row['Churn Probability'] * 100) }}%</strong></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

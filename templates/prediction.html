@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Prediction | Telecom Churn{% endblock %}
+{% block heading %}Customer Prediction{% endblock %}
+{% block content %}
+<section class="grid-prediction">
+  <article class="panel">
+    <div class="panel-head"><div><p>Model input</p><h2>Customer Information</h2></div></div>
+    <form method="post" class="prediction-form">
+      {% for name, bounds in ranges.items() %}
+      <label>{{ name }}<input type="number" name="{{ name }}" min="{{ bounds[0] }}" max="{{ bounds[1] }}" step="any" required value="{{ request.form.get(name, '') }}" placeholder="{{ bounds[0] }} - {{ bounds[1] }}"></label>
+      {% endfor %}
+      <button type="submit" class="primary-button">Predict Customer Risk</button>
+    </form>
+  </article>
+  <article class="panel result-panel">
+    <div class="panel-head"><div><p>Prediction result</p><h2>Churn Assessment</h2></div></div>
+    {% if result %}
+    <div class="probability-ring {{ result.risk|lower }}" style="--probability: {{ result.probability }}%">
+      <div><strong>{{ result.probability }}%</strong><span>churn probability</span></div>
+    </div>
+    <div class="result-copy"><span class="risk-badge {{ result.risk|lower }}">{{ result.risk }} risk</span><h3>{{ result.label }}</h3></div>
+    <div class="priority-copy"><strong>Decision priority:</strong> {{ result.priority }}</div>
+    <div class="explanation-list"><h4>Why this customer is at risk</h4>{% for item in result.explanations %}<div><span class="{{ 'increase' if item.direction == 'increases' else 'decrease' }}">{{ item.direction }}</span><strong>{{ item.feature }}</strong></div>{% endfor %}</div>
+    <div class="recommendation-list"><h4>Retention actions</h4>{% for item in result.recommendations %}<div><span>✓</span>{{ item }}</div>{% endfor %}</div>
+    {% else %}
+    <div class="empty-state"><div class="pulse-icon">TC</div><h3>Ready for analysis</h3><p>Enter customer information to calculate a probability using the trained model.</p></div>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}

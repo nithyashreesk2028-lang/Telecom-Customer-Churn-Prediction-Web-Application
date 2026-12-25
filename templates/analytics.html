@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Analytics | Telecom Churn{% endblock %}
+{% block heading %}Churn Analytics{% endblock %}
+{% block content %}
+<section class="grid-2">
+  <article class="panel"><div class="panel-head"><div><p>Age distribution</p><h2>Churn by Age</h2></div></div><div id="age-chart" class="chart"></div></article>
+  <article class="panel"><div class="panel-head"><div><p>Usage distribution</p><h2>Seconds of Use</h2></div></div><div id="usage-chart" class="chart"></div></article>
+</section>
+<section class="panel mt-20"><div class="panel-head"><div><p>Complaint effect</p><h2>Customer Complaints and Churn</h2></div></div><div id="complaint-chart" class="chart wide"></div></section>
+<script>
+Plotly.newPlot("age-chart", {{ age_chart|tojson }}, {responsive:true, displayModeBar:false});
+Plotly.newPlot("usage-chart", {{ usage_chart|tojson }}, {responsive:true, displayModeBar:false});
+Plotly.newPlot("complaint-chart", {{ complaint_chart|tojson }}, {responsive:true, displayModeBar:false});
+</script>
+{% endblock %}

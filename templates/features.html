@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Feature Importance | Telecom Churn{% endblock %}
+{% block heading %}Feature Importance{% endblock %}
+{% block content %}
+<section class="grid-3 feature-list">
+  {% for item in importance %}
+  <article class="feature-card"><div><span>{{ item.feature }}</span><strong>{{ "%.2f"|format(item.importance * 100) }}%</strong></div><div class="feature-track"><span style="width: {{ item.importance * 100 }}%"></span></div></article>
+  {% endfor %}
+</section>
+<section class="panel mt-20"><div class="panel-head"><div><p>Random forest model</p><h2>Influential Prediction Features</h2></div></div><div id="feature-chart" class="chart feature-chart"></div></section>
+<script>Plotly.newPlot("feature-chart", {{ feature_chart|tojson }}, {responsive:true, displayModeBar:false});</script>
+{% endblock %}

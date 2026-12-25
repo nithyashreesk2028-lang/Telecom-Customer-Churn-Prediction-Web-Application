@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Recommendations | Telecom Churn{% endblock %}
+{% block heading %}Retention Recommendations{% endblock %}
+{% block content %}
+<section class="recommendation-grid">
+  {% for title, detail, category in actions %}
+  <article class="recommendation-card"><span class="category">{{ category }}</span><h2>{{ title }}</h2><p>{{ detail }}</p><a href="{{ url_for('risk') }}">View affected customers →</a></article>
+  {% endfor %}
+</section>
+{% endblock %}
