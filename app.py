@@ -154,6 +154,26 @@ def prediction():
 
 @app.route("/analytics")
 def analytics():
+    numeric_columns = df.select_dtypes(include="number").columns
+    summary = df[numeric_columns].describe().T
+    summary_rows = [
+        {
+            "feature": column,
+            "missing": int(df[column].isna().sum()),
+            "unique": int(df[column].nunique(dropna=True)),
+            "minimum": float(summary.loc[column, "min"]),
+            "median": float(summary.loc[column, "50%"]),
+            "maximum": float(summary.loc[column, "max"]),
+        }
+        for column in numeric_columns
+    ]
+    data_quality = {
+        "records": int(len(df)),
+        "features": int(df.shape[1] - 1),
+        "missing_cells": int(df.isna().sum().sum()),
+        "duplicate_rows": int(df.duplicated().sum()),
+        "churn_rate": round(float(df["Churn"].mean() * 100), 2),
+    }
     age_fig = px.histogram(
         df, x="Age", color=df["Churn"].map({0: "Retained", 1: "Churned"}),
         barmode="overlay", nbins=20,
@@ -177,6 +197,8 @@ def analytics():
         age_chart=plot_json(age_fig),
         usage_chart=plot_json(usage_fig),
         complaint_chart=plot_json(complaint_fig),
+        data_quality=data_quality,
+        summary_rows=summary_rows,
     )
 
 

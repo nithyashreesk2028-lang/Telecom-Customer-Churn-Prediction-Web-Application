@@ -16,6 +16,21 @@
   <div class="panel-head"><div><p>Leakage-aware evaluation</p><h2>Data and Evaluation Controls</h2></div></div>
   <p class="evaluation-note">{{ metrics.unique_records }} unique records were used; {{ metrics.duplicates_removed }} duplicates were removed. The held-out test set contains {{ metrics.test_records }} records and was not used for model fitting or calibration.</p>
 </section>
+{% if metrics.baseline %}
+<section class="panel mt-20">
+  <div class="panel-head"><div><p>Same held-out test set</p><h2>Model Comparison</h2></div></div>
+  <p class="evaluation-note">Logistic Regression is a simple baseline. Both models use the same stratified split; the test set is not used for fitting.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>PR-AUC</th></tr></thead>
+      <tbody>
+        <tr><td>Calibrated Random Forest</td><td>{{ "%.2f"|format(metrics.accuracy * 100) }}%</td><td>{{ "%.2f"|format(metrics.precision * 100) }}%</td><td>{{ "%.2f"|format(metrics.recall * 100) }}%</td><td>{{ "%.2f"|format(metrics.f1 * 100) }}%</td><td>{{ "%.2f"|format(metrics.roc_auc * 100) }}%</td><td>{{ "%.2f"|format(metrics.pr_auc * 100) }}%</td></tr>
+        <tr><td>Logistic Regression baseline</td><td>{{ "%.2f"|format(metrics.baseline.accuracy * 100) }}%</td><td>{{ "%.2f"|format(metrics.baseline.precision * 100) }}%</td><td>{{ "%.2f"|format(metrics.baseline.recall * 100) }}%</td><td>{{ "%.2f"|format(metrics.baseline.f1 * 100) }}%</td><td>{{ "%.2f"|format(metrics.baseline.roc_auc * 100) }}%</td><td>{{ "%.2f"|format(metrics.baseline.pr_auc * 100) }}%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
 <section class="panel mt-20"><div class="panel-head"><div><p>20% held-out test set</p><h2>Confusion Matrix</h2></div><div class="test-size">{{ metrics.test_records }} test records</div></div><div id="confusion-chart" class="chart wide"></div></section>
 <script>Plotly.newPlot("confusion-chart", {{ confusion_chart|tojson }}, {responsive:true, displayModeBar:false});</script>
 {% endblock %}

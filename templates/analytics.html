@@ -2,6 +2,24 @@
 {% block title %}Analytics | Telecom Churn{% endblock %}
 {% block heading %}Churn Analytics{% endblock %}
 {% block content %}
+<section class="metrics-grid">
+  <article class="metric-card"><span>Dataset records</span><strong>{{ "{:,}".format(data_quality.records) }}</strong></article>
+  <article class="metric-card"><span>Input features</span><strong>{{ data_quality.features }}</strong></article>
+  <article class="metric-card"><span>Missing cells</span><strong>{{ data_quality.missing_cells }}</strong></article>
+  <article class="metric-card"><span>Duplicate rows</span><strong>{{ data_quality.duplicate_rows }}</strong></article>
+</section>
+<section class="panel mt-20">
+  <div class="panel-head"><div><p>Data quality and descriptive statistics</p><h2>Feature Summary</h2></div></div>
+  <p class="evaluation-note">Observed churn rate: {{ data_quality.churn_rate }}%. The table summarizes numeric columns in the source dataset; no imputation or outlier removal is applied automatically.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Column</th><th>Missing</th><th>Unique values</th><th>Minimum</th><th>Median</th><th>Maximum</th></tr></thead>
+      <tbody>{% for row in summary_rows %}
+        <tr><td>{{ row.feature }}</td><td>{{ row.missing }}</td><td>{{ row.unique }}</td><td>{{ "%.2f"|format(row.minimum) }}</td><td>{{ "%.2f"|format(row.median) }}</td><td>{{ "%.2f"|format(row.maximum) }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+</section>
 <section class="grid-2">
   <article class="panel"><div class="panel-head"><div><p>Age distribution</p><h2>Churn by Age</h2></div></div><div id="age-chart" class="chart"></div></article>
   <article class="panel"><div class="panel-head"><div><p>Usage distribution</p><h2>Seconds of Use</h2></div></div><div id="usage-chart" class="chart"></div></article>
