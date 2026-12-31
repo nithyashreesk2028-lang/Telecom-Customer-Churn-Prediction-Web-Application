@@ -2,6 +2,10 @@
 
 A Flask web application that trains a Random Forest classifier on the authentic UCI Iranian Churn Dataset (2,850 unique customer records).
 
+## Live demo
+
+Try the deployed application: [Telecom Customer Churn Prediction](https://telecom-customer-churn-prediction-web.onrender.com/)
+
 ## Run locally
 
 ```powershell
